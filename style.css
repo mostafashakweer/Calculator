@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: all 0.6s ease;
+  gap: 20px;
+}
+
+/* === المودات === */
+body.light {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+body.dark {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+body.pink {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+}
+
+/* === الآلة الحاسبة === */
+.calculator {
+  padding: 20px;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  width: 380px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.6s;
+}
+
+.calculator.active {
+  display: flex;
+}
+
+/* Light */
+.light .calculator {
+  background: #fff;
+}
+
+.light .display {
+  background: #f8f9fa;
+  color: #212529;
+}
+
+.light .number,
+.light .decimal,
+.light .zero {
+  background: #e9ecef;
+  color: #212529;
+}
+
+.light .operator {
+  background: #007bff;
+}
+
+.light .equal {
+  background: #28a745;
+}
+
+.light .clear {
+  background: #dc3545;
+}
+
+.light .sci,
+.light .action {
+  background: #6c757d;
+}
+
+/* Dark */
+.dark .calculator {
+  background: #16213e;
+}
+
+.dark .display {
+  background: #0f1b2e;
+  color: #a0d8ff;
+}
+
+.dark .number,
+.dark .decimal,
+.dark .zero {
+  background: #2a3a5a;
+  color: #e0e7ff;
+}
+
+.dark .operator {
+  background: #e67e22;
+}
+
+.dark .equal {
+  background: #218838;
+}
+
+.dark .clear {
+  background: #c82333;
+}
+
+.dark .sci,
+.dark .action {
+  background: #495057;
+}
+
+/* Pink */
+.pink .calculator {
+  background: #fdf2f8;
+}
+
+.pink .display {
+  background: #fce4ec;
+  color: #880e4f;
+}
+
+.pink .number,
+.pink .decimal,
+.pink .zero {
+  background: #f8bbd0;
+  color: #880e4f;
+}
+
+.pink .operator {
+  background: #ec407a;
+}
+
+.pink .equal {
+  background: #d81b60;
+}
+
+.pink .clear {
+  background: #f06292;
+}
+
+.pink .sci,
+.pink .action {
+  background: #f06292;
+  color: white;
+}
+
+/* === الشاشة والأزرار === */
+.display {
+  height: 80px;
+  font-size: 2.3rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 0 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.history {
+  font-size: 0.85rem;
+  text-align: right;
+  min-height: 18px;
+  padding: 0 18px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 58px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+/* زر التبديل */
+.toggle-container {
+  text-align: center;
+}
+
+.toggle-btn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  background: #fff;
+  color: #333;
+  border: 2px solid #007bff;
+  cursor: pointer;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آلة حاسبة ذكية</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- زر التبديل بين الكبيرة والصغيرة -->
+    <div class="toggle-container">
+      <button id="toggle-calculator" class="toggle-btn">آلة كبيرة</button>
+    </div>
+
+    <!-- الآلة الحاسبة الكبيرة -->
+    <div id="advanced-calculator" class="calculator active">
+      <div class="display" id="display">0</div>
+      <div class="history" id="history"></div>
+      <div class="buttons" id="advanced-buttons">
+        <button class="action" data-action="clear">C</button>
+        <button class="action" data-action="backspace">⌫</button>
+        <button class="action" data-action="toggle-sign">±</button>
+        <button class="operator" data-action="operator">÷</button>
+
+        <button class="sci" data-action="sin">sin</button>
+        <button class="sci" data-action="cos">cos</button>
+        <button class="sci" data-action="tan">tan</button>
+        <button class="operator" data-action="operator">×</button>
+
+        <button class="sci" data-action="log">log</button>
+        <button class="sci" data-action="ln">ln</button>
+        <button class="sci" data-action="pi">π</button>
+        <button class="operator" data-action="operator">−</button>
+
+        <button class="sci" data-action="pow2">x²</button>
+        <button class="sci" data-action="pow3">x³</button>
+        <button class="sci" data-action="e">e</button>
+        <button class="operator" data-action="operator">+</button>
+
+        <button class="number" data-action="number">7</button>
+        <button class="number" data-action="number">8</button>
+        <button class="number" data-action="number">9</button>
+        <button class="action" data-action="percent">%</button>
+
+        <button class="number" data-action="number">4</button>
+        <button class="number" data-action="number">5</button>
+        <button class="number" data-action="number">6</button>
+        <button class="action" data-action="sqrt">√</button>
+
+        <button class="number" data-action="number">1</button>
+        <button class="number" data-action="number">2</button>
+        <button class="number" data-action="number">3</button>
+        <button class="equal" data-action="equals">=</button>
+
+        <button class="number zero" data-action="number">0</button>
+        <button class="decimal" data-action="decimal">.</button>
+        <button class="action" data-action="paren-left">(</button>
+        <button class="action" data-action="paren-right">)</button>
+      </div>
+    </div>
+
+    <!-- الآلة الحاسبة الصغيرة -->
+    <div id="simple-calculator" class="calculator">
+      <div class="display" id="simple-display">0</div>
+      <div class="buttons" id="simple-buttons">
+        <button class="clear" onclick="simpleClear()">C</button>
+        <button class="operator" onclick="simpleAppend('/')">÷</button>
+        <button class="operator" onclick="simpleAppend('*')">×</button>
+
+        <button class="number" onclick="simpleAppend('7')">7</button>
+        <button class="number" onclick="simpleAppend('8')">8</button>
+        <button class="number" onclick="simpleAppend('9')">9</button>
+        <button class="operator" onclick="simpleAppend('-')">−</button>
+
+        <button class="number" onclick="simpleAppend('4')">4</button>
+        <button class="number" onclick="simpleAppend('5')">5</button>
+        <button class="number" onclick="simpleAppend('6')">6</button>
+        <button class="operator" onclick="simpleAppend('+')">+</button>
+
+        <button class="number" onclick="simpleAppend('1')">1</button>
+        <button class="number" onclick="simpleAppend('2')">2</button>
+        <button class="number" onclick="simpleAppend('3')">3</button>
+        <button class="equal" onclick="simpleCalculate()">=</button>
+
+        <button class="number zero" onclick="simpleAppend('0')">0</button>
+        <button class="decimal" onclick="simpleAppend('.')">.</button>
+      </div>
+    </div>
+
+    <audio
+      id="clickSound"
+      src="https://assets.mixkit.co/sfx/preview/mixkit-fast-ui-click-814.mp3"
+      preload="auto"
+    ></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
